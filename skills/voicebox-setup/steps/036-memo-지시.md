@@ -8,6 +8,6 @@
 
 ## 다음 단계
 
-- 다음 → [39단계 · 강제 종료](039-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+- 다음 → [40단계 · 강제 종료](040-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
 [전체 워크플로](../SKILL.md)

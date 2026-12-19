@@ -8,7 +8,7 @@
 
 ## 다음 단계
 
-- Yes → [35단계 · 로컬 프로필 담당](035-person-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
+- Yes → [35단계 · 사용자 음성 특징 분석 담당](035-person-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EB%8B%B4%EB%8B%B9.md)
 - No → [36단계 · 지시](036-memo-%EC%A7%80%EC%8B%9C.md)
 
 [전체 워크플로](../SKILL.md)

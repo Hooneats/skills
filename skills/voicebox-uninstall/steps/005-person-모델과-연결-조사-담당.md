@@ -12,6 +12,7 @@
 ## 참고 자료
 
 - [모델·MCP 식별 기준](../references/004-%EB%AA%A8%EB%8D%B8-MCP-%EC%8B%9D%EB%B3%84-%EA%B8%B0%EC%A4%80.md)
+- [사용자 음성 공통 저장 규격 v1](../references/010-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%EA%B3%B5%ED%86%B5-%EC%A0%80%EC%9E%A5-%EA%B7%9C%EA%B2%A9-v1.md)
 
 ## 다음 단계
 

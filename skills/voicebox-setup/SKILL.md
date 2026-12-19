@@ -1,8 +1,3 @@
----
-name: voicebox-setup
-description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 사용한다. macOS와 Windows에서 사용자의 컴퓨터 사양을 직접 확인하고, 사용 목적에 적합한 AI 음성 모델을 추천·설치하며, MCP 등록과 연결을 검증한다. 음성 복제용 녹음과 예시 음성 생성까지 지원한다. Voicebox 설치, 로컬 TTS 환경 구축, 음성 모델 추천 및 초기 설정을 요청할 때 호출한다.
----
-
 # 보이스박스-설치
 
 ## 사용 안내
@@ -12,7 +7,7 @@ description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 �
 
 - **사용할 때**: macOS 또는 Windows에서 Voicebox 설치, 초기 설정 또는 전체 모델 선택 안내를 요청할 때. 기존 환경의 음성 작업은 일상용 흐름을 사용한다.
 - **필요한 입력**: 로컬 컴퓨터 접근과 사용자 선택. 음성 복제일 때만 본인 녹음이 필요하다.
-- **완료 조건**: 현재 AI 클라이언트에 Voicebox MCP가 등록되어 도구 호출에 성공했다. 선택한 모델의 설치를 확인했다. 복제는 다시 쓸 수 있는 로컬 프로필과 검증한 예시 WAV, 생성은
+- **완료 조건**: 현재 AI 클라이언트에 Voicebox MCP가 등록되어 도구 호출에 성공했다. 선택한 모델의 설치를 확인했다. 복제는 녹음에서 확인한 말투 특징이 연결된 재사용 가능한 로컬 프로
 - **중단·보류 조건**: 선택을 기다리는 동안 다음 작업을 시작하지 않는다. 취소, 권한 거부, 호환 후보 없음, 해결되지 않은 오류에는 진행 지점과 재개 방법을 알려 보류한다.
 - [전체 사용 안내](policies/usage-guide.md)
 - 시작 전에 [전역 규칙](policies/constraints.md)을 읽고 모든 단계에 적용합니다.
@@ -217,41 +212,44 @@ description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 �
 
 상세: [33단계 · 조건 분기](steps/033-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 판단: 사용할 수 있는 본인 음성 구간이 있나요? (전체 조건은 상세 문서를 따릅니다.)
-- Yes → [35단계 · 로컬 프로필 담당](steps/035-person-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
+- Yes → [35단계 · 사용자 음성 특징 분석 담당](steps/035-person-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EB%8B%B4%EB%8B%B9.md)
 - No → [36단계 · 지시](steps/036-memo-%EC%A7%80%EC%8B%9C.md)
 
 ### 34단계 · 조건 분기
 
 상세: [34단계 · 조건 분기](steps/034-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
-판단: 재생과 내용·말투·끝소리 확인을 모두 통과했나요? (전체 조건은 상세 문서를 따릅니다.)
+판단: 대본과 음성 출처가 맞고 음절이 뭉개지거나 빠지지 않으며, 말끝과 말투가 자연스럽고 복제 시 본인 음색을 유지했나요? (전체 조건은 상세 문서를 따릅니다.)
 - Yes → [37단계 · 지시](steps/037-memo-%EC%A7%80%EC%8B%9C.md)
-- No → [38단계 · 지시](steps/038-memo-%EC%A7%80%EC%8B%9C.md)
+- No → [38단계 · 조건 분기](steps/038-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 
-### 35단계 · 로컬 프로필 담당
+### 35단계 · 사용자 음성 특징 분석 담당
 
-상세: [35단계 · 로컬 프로필 담당](steps/035-person-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
-담당: [로컬 프로필 담당](roles/009-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
-- 다음 → [30단계 · 릴스 음성 제작 담당](steps/030-person-%EB%A6%B4%EC%8A%A4-%EC%9D%8C%EC%84%B1-%EC%A0%9C%EC%9E%91-%EB%8B%B4%EB%8B%B9.md)
+상세: [35단계 · 사용자 음성 특징 분석 담당](steps/035-person-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EB%8B%B4%EB%8B%B9.md)
+담당: [사용자 음성 특징 분석 담당](roles/015-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EB%8B%B4%EB%8B%B9.md)
+- 다음 → [39단계 · 로컬 프로필 담당](steps/039-person-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
 
 ### 36단계 · 지시
 
 상세: [36단계 · 지시](steps/036-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [39단계 · 강제 종료](steps/039-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+- 다음 → [40단계 · 강제 종료](steps/040-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
 ### 37단계 · 지시
 
 상세: [37단계 · 지시](steps/037-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [40단계 · 강제 종료](steps/040-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
-
-### 38단계 · 지시
-
-상세: [38단계 · 지시](steps/038-memo-%EC%A7%80%EC%8B%9C.md)
 - 다음 → [41단계 · 강제 종료](steps/041-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 39단계 · 강제 종료
+### 38단계 · 조건 분기
 
-상세: [39단계 · 강제 종료](steps/039-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
-즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
+상세: [38단계 · 조건 분기](steps/038-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+판단: 직접 청취했고 구체적인 개선 방법이 남아 있나요? 같은 실패가 반복되거나 개선이 없으면 No (전체 조건은 상세 문서를 따릅니다.)
+- No → [42단계 · 지시](steps/042-memo-%EC%A7%80%EC%8B%9C.md)
+- Yes → [43단계 · 지시](steps/043-memo-%EC%A7%80%EC%8B%9C.md)
+
+### 39단계 · 로컬 프로필 담당
+
+상세: [39단계 · 로컬 프로필 담당](steps/039-person-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
+담당: [로컬 프로필 담당](roles/009-%EB%A1%9C%EC%BB%AC-%ED%94%84%EB%A1%9C%ED%95%84-%EB%8B%B4%EB%8B%B9.md)
+- 다음 → [30단계 · 릴스 음성 제작 담당](steps/030-person-%EB%A6%B4%EC%8A%A4-%EC%9D%8C%EC%84%B1-%EC%A0%9C%EC%9E%91-%EB%8B%B4%EB%8B%B9.md)
 
 ### 40단계 · 강제 종료
 
@@ -261,6 +259,21 @@ description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 �
 ### 41단계 · 강제 종료
 
 상세: [41단계 · 강제 종료](steps/041-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
+
+### 42단계 · 지시
+
+상세: [42단계 · 지시](steps/042-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [44단계 · 강제 종료](steps/044-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+
+### 43단계 · 지시
+
+상세: [43단계 · 지시](steps/043-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [30단계 · 릴스 음성 제작 담당](steps/030-person-%EB%A6%B4%EC%8A%A4-%EC%9D%8C%EC%84%B1-%EC%A0%9C%EC%9E%91-%EB%8B%B4%EB%8B%B9.md)
+
+### 44단계 · 강제 종료
+
+상세: [44단계 · 강제 종료](steps/044-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
 ## 역할
@@ -279,6 +292,7 @@ description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 �
 - [MCP 등록 확인 담당](roles/012-MCP-%EB%93%B1%EB%A1%9D-%ED%99%95%EC%9D%B8-%EB%8B%B4%EB%8B%B9.md)
 - [MCP 등록·복구 담당](roles/013-MCP-%EB%93%B1%EB%A1%9D-%EB%B3%B5%EA%B5%AC-%EB%8B%B4%EB%8B%B9.md)
 - [MCP 연결 검증 담당](roles/014-MCP-%EC%97%B0%EA%B2%B0-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
+- [사용자 음성 특징 분석 담당](roles/015-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EB%8B%B4%EB%8B%B9.md)
 
 ## 참고 자료
 
@@ -293,3 +307,6 @@ description: Voicebox를 처음 설치하거나 초기 환경을 구성할 때 �
 - [기존 등록과 충돌 구분](references/009-%EA%B8%B0%EC%A1%B4-%EB%93%B1%EB%A1%9D%EA%B3%BC-%EC%B6%A9%EB%8F%8C-%EA%B5%AC%EB%B6%84.md)
 - [클라이언트에 로컬 서버 등록](references/010-%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8%EC%97%90-%EB%A1%9C%EC%BB%AC-%EC%84%9C%EB%B2%84-%EB%93%B1%EB%A1%9D.md)
 - [정상 연결과 재시도](references/011-%EC%A0%95%EC%83%81-%EC%97%B0%EA%B2%B0%EA%B3%BC-%EC%9E%AC%EC%8B%9C%EB%8F%84.md)
+- [음성 특징 분석 기준](references/012-%EC%9D%8C%EC%84%B1-%ED%8A%B9%EC%A7%95-%EB%B6%84%EC%84%9D-%EA%B8%B0%EC%A4%80.md)
+- [사용자 음성 공통 저장 규격 v1](references/013-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%EA%B3%B5%ED%86%B5-%EC%A0%80%EC%9E%A5-%EA%B7%9C%EA%B2%A9-v1.md)
+- [발음 명료도 검수와 재합성](references/014-%EB%B0%9C%EC%9D%8C-%EB%AA%85%EB%A3%8C%EB%8F%84-%EA%B2%80%EC%88%98%EC%99%80-%EC%9E%AC%ED%95%A9%EC%84%B1.md)

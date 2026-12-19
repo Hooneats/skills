@@ -1,8 +1,3 @@
----
-name: voicebox-uninstall
-description: 사용자가 Voicebox의 삭제, 제거, 초기화 또는 재설치를 위한 환경 정리를 명시적으로 요청할 때 사용한다. macOS와 Windows에서 설치 경로, 실행 프로세스, 환경설정, 다운로드한 AI 모델 캐시 및 MCP 등록 정보를 확인하고 사용자 승인 범위에 따라 제거한다. 녹음 파일과 생성 결과물을 보존하고 다른 애플리케이션의 공유 데이터를 보호하며 제거 결과를 검증한다.
----
-
 # 보이스박스-제거
 
 ## 사용 안내
@@ -70,118 +65,124 @@ description: 사용자가 Voicebox의 삭제, 제거, 초기화 또는 재설치
 
 상세: [8단계 · 사용자 확인](steps/008-hitl-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%99%95%EC%9D%B8.md)
 사용자의 응답을 기다립니다.
-- 다음 → [10단계 · 조건 분기](steps/010-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+- 다음 → [10단계 · 사용자 확인](steps/010-hitl-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%99%95%EC%9D%B8.md)
 
 ### 9단계 · 지시
 
 상세: [9단계 · 지시](steps/009-memo-%EC%A7%80%EC%8B%9C.md)
 - 다음 → [11단계 · 강제 종료](steps/011-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 10단계 · 조건 분기
+### 10단계 · 사용자 확인
 
-상세: [10단계 · 조건 분기](steps/010-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
-판단: 선택 항목과 영향을 확인하고 제거에 동의했나요? (전체 조건은 상세 문서를 따릅니다.)
-- Yes → [12단계 · 작업 종료와 자료 보존 담당](steps/012-person-%EC%9E%91%EC%97%85-%EC%A2%85%EB%A3%8C%EC%99%80-%EC%9E%90%EB%A3%8C-%EB%B3%B4%EC%A1%B4-%EB%8B%B4%EB%8B%B9.md)
-- No → [13단계 · 지시](steps/013-memo-%EC%A7%80%EC%8B%9C.md)
+상세: [10단계 · 사용자 확인](steps/010-hitl-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%99%95%EC%9D%B8.md)
+사용자의 응답을 기다립니다.
+- 다음 → [12단계 · 조건 분기](steps/012-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 
 ### 11단계 · 강제 종료
 
 상세: [11단계 · 강제 종료](steps/011-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
-### 12단계 · 작업 종료와 자료 보존 담당
+### 12단계 · 조건 분기
 
-상세: [12단계 · 작업 종료와 자료 보존 담당](steps/012-person-%EC%9E%91%EC%97%85-%EC%A2%85%EB%A3%8C%EC%99%80-%EC%9E%90%EB%A3%8C-%EB%B3%B4%EC%A1%B4-%EB%8B%B4%EB%8B%B9.md)
+상세: [12단계 · 조건 분기](steps/012-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+판단: 선택 항목과 영향을 확인하고 제거에 동의했나요? (전체 조건은 상세 문서를 따릅니다.)
+- Yes → [13단계 · 작업 종료와 자료 보존 담당](steps/013-person-%EC%9E%91%EC%97%85-%EC%A2%85%EB%A3%8C%EC%99%80-%EC%9E%90%EB%A3%8C-%EB%B3%B4%EC%A1%B4-%EB%8B%B4%EB%8B%B9.md)
+- No → [14단계 · 지시](steps/014-memo-%EC%A7%80%EC%8B%9C.md)
+
+### 13단계 · 작업 종료와 자료 보존 담당
+
+상세: [13단계 · 작업 종료와 자료 보존 담당](steps/013-person-%EC%9E%91%EC%97%85-%EC%A2%85%EB%A3%8C%EC%99%80-%EC%9E%90%EB%A3%8C-%EB%B3%B4%EC%A1%B4-%EB%8B%B4%EB%8B%B9.md)
 담당: [작업 종료와 자료 보존 담당](roles/006-%EC%9E%91%EC%97%85-%EC%A2%85%EB%A3%8C%EC%99%80-%EC%9E%90%EB%A3%8C-%EB%B3%B4%EC%A1%B4-%EB%8B%B4%EB%8B%B9.md)
-- 다음 → [14단계 · 조건 분기](steps/014-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+- 다음 → [15단계 · 조건 분기](steps/015-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 
-### 13단계 · 지시
+### 14단계 · 지시
 
-상세: [13단계 · 지시](steps/013-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [15단계 · 강제 종료](steps/015-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [14단계 · 지시](steps/014-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [16단계 · 강제 종료](steps/016-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 14단계 · 조건 분기
+### 15단계 · 조건 분기
 
-상세: [14단계 · 조건 분기](steps/014-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+상세: [15단계 · 조건 분기](steps/015-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 판단: 관련 작업이 멈추고 보존 자료와 승인 대상을 모두 확인했나요? (전체 조건은 상세 문서를 따릅니다.)
-- Yes → [16단계 · 앱과 MCP 제거 담당](steps/016-person-%EC%95%B1%EA%B3%BC-MCP-%EC%A0%9C%EA%B1%B0-%EB%8B%B4%EB%8B%B9.md)
-- No → [17단계 · 지시](steps/017-memo-%EC%A7%80%EC%8B%9C.md)
+- Yes → [17단계 · 앱과 MCP 제거 담당](steps/017-person-%EC%95%B1%EA%B3%BC-MCP-%EC%A0%9C%EA%B1%B0-%EB%8B%B4%EB%8B%B9.md)
+- No → [18단계 · 지시](steps/018-memo-%EC%A7%80%EC%8B%9C.md)
 
-### 15단계 · 강제 종료
+### 16단계 · 강제 종료
 
-상세: [15단계 · 강제 종료](steps/015-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [16단계 · 강제 종료](steps/016-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
-### 16단계 · 앱과 MCP 제거 담당
+### 17단계 · 앱과 MCP 제거 담당
 
-상세: [16단계 · 앱과 MCP 제거 담당](steps/016-person-%EC%95%B1%EA%B3%BC-MCP-%EC%A0%9C%EA%B1%B0-%EB%8B%B4%EB%8B%B9.md)
+상세: [17단계 · 앱과 MCP 제거 담당](steps/017-person-%EC%95%B1%EA%B3%BC-MCP-%EC%A0%9C%EA%B1%B0-%EB%8B%B4%EB%8B%B9.md)
 담당: [앱과 MCP 제거 담당](roles/007-%EC%95%B1%EA%B3%BC-MCP-%EC%A0%9C%EA%B1%B0-%EB%8B%B4%EB%8B%B9.md)
-- 다음 → [18단계 · 조건 분기](steps/018-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+- 다음 → [19단계 · 조건 분기](steps/019-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 
-### 17단계 · 지시
+### 18단계 · 지시
 
-상세: [17단계 · 지시](steps/017-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [19단계 · 강제 종료](steps/019-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [18단계 · 지시](steps/018-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [20단계 · 강제 종료](steps/020-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 18단계 · 조건 분기
+### 19단계 · 조건 분기
 
-상세: [18단계 · 조건 분기](steps/018-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+상세: [19단계 · 조건 분기](steps/019-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 판단: 앱·MCP 제거에 실패나 재부팅 대기가 없나요? 미선택·이미 없는 항목은 통과합니다. (전체 조건은 상세 문서를 따릅니다.)
-- Yes → [20단계 · 설정과 캐시 정리 담당](steps/020-person-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%BA%90%EC%8B%9C-%EC%A0%95%EB%A6%AC-%EB%8B%B4%EB%8B%B9.md)
-- No → [21단계 · 지시](steps/021-memo-%EC%A7%80%EC%8B%9C.md)
+- Yes → [21단계 · 설정과 캐시 정리 담당](steps/021-person-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%BA%90%EC%8B%9C-%EC%A0%95%EB%A6%AC-%EB%8B%B4%EB%8B%B9.md)
+- No → [22단계 · 지시](steps/022-memo-%EC%A7%80%EC%8B%9C.md)
 
-### 19단계 · 강제 종료
+### 20단계 · 강제 종료
 
-상세: [19단계 · 강제 종료](steps/019-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [20단계 · 강제 종료](steps/020-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
-### 20단계 · 설정과 캐시 정리 담당
+### 21단계 · 설정과 캐시 정리 담당
 
-상세: [20단계 · 설정과 캐시 정리 담당](steps/020-person-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%BA%90%EC%8B%9C-%EC%A0%95%EB%A6%AC-%EB%8B%B4%EB%8B%B9.md)
+상세: [21단계 · 설정과 캐시 정리 담당](steps/021-person-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%BA%90%EC%8B%9C-%EC%A0%95%EB%A6%AC-%EB%8B%B4%EB%8B%B9.md)
 담당: [설정과 캐시 정리 담당](roles/008-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%BA%90%EC%8B%9C-%EC%A0%95%EB%A6%AC-%EB%8B%B4%EB%8B%B9.md)
-- 다음 → [22단계 · 제거 결과 검증 담당](steps/022-person-%EC%A0%9C%EA%B1%B0-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
+- 다음 → [23단계 · 제거 결과 검증 담당](steps/023-person-%EC%A0%9C%EA%B1%B0-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
 
-### 21단계 · 지시
+### 22단계 · 지시
 
-상세: [21단계 · 지시](steps/021-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [23단계 · 강제 종료](steps/023-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [22단계 · 지시](steps/022-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [24단계 · 강제 종료](steps/024-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 22단계 · 제거 결과 검증 담당
+### 23단계 · 제거 결과 검증 담당
 
-상세: [22단계 · 제거 결과 검증 담당](steps/022-person-%EC%A0%9C%EA%B1%B0-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
+상세: [23단계 · 제거 결과 검증 담당](steps/023-person-%EC%A0%9C%EA%B1%B0-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
 담당: [제거 결과 검증 담당](roles/009-%EC%A0%9C%EA%B1%B0-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%A6%9D-%EB%8B%B4%EB%8B%B9.md)
-- 다음 → [24단계 · 조건 분기](steps/024-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+- 다음 → [25단계 · 조건 분기](steps/025-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 
-### 23단계 · 강제 종료
+### 24단계 · 강제 종료
 
-상세: [23단계 · 강제 종료](steps/023-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+상세: [24단계 · 강제 종료](steps/024-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
-### 24단계 · 조건 분기
+### 25단계 · 조건 분기
 
-상세: [24단계 · 조건 분기](steps/024-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
+상세: [25단계 · 조건 분기](steps/025-yesno-%EC%A1%B0%EA%B1%B4-%EB%B6%84%EA%B8%B0.md)
 판단: 승인 대상의 제거와 자료 보존을 검증했고 재부팅 대기도 없나요? (전체 조건은 상세 문서를 따릅니다.)
-- Yes → [25단계 · 지시](steps/025-memo-%EC%A7%80%EC%8B%9C.md)
-- No → [26단계 · 지시](steps/026-memo-%EC%A7%80%EC%8B%9C.md)
-
-### 25단계 · 지시
-
-상세: [25단계 · 지시](steps/025-memo-%EC%A7%80%EC%8B%9C.md)
-- 다음 → [27단계 · 강제 종료](steps/027-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+- Yes → [26단계 · 지시](steps/026-memo-%EC%A7%80%EC%8B%9C.md)
+- No → [27단계 · 지시](steps/027-memo-%EC%A7%80%EC%8B%9C.md)
 
 ### 26단계 · 지시
 
 상세: [26단계 · 지시](steps/026-memo-%EC%A7%80%EC%8B%9C.md)
 - 다음 → [28단계 · 강제 종료](steps/028-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
-### 27단계 · 강제 종료
+### 27단계 · 지시
 
-상세: [27단계 · 강제 종료](steps/027-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
-즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
+상세: [27단계 · 지시](steps/027-memo-%EC%A7%80%EC%8B%9C.md)
+- 다음 → [29단계 · 강제 종료](steps/029-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 
 ### 28단계 · 강제 종료
 
 상세: [28단계 · 강제 종료](steps/028-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
+즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
+
+### 29단계 · 강제 종료
+
+상세: [29단계 · 강제 종료](steps/029-terminate-%EA%B0%95%EC%A0%9C-%EC%A2%85%EB%A3%8C.md)
 즉시 종료합니다. 추가 구현·활동·응답을 수행하지 않습니다.
 
 ## 역할
@@ -207,3 +208,4 @@ description: 사용자가 Voicebox의 삭제, 제거, 초기화 또는 재설치
 - [실행 파일과 등록 해제](references/007-%EC%8B%A4%ED%96%89-%ED%8C%8C%EC%9D%BC%EA%B3%BC-%EB%93%B1%EB%A1%9D-%ED%95%B4%EC%A0%9C.md)
 - [데이터 정리 기준](references/008-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%95%EB%A6%AC-%EA%B8%B0%EC%A4%80.md)
 - [보고와 재실행](references/009-%EB%B3%B4%EA%B3%A0%EC%99%80-%EC%9E%AC%EC%8B%A4%ED%96%89.md)
+- [사용자 음성 공통 저장 규격 v1](references/010-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%9D%8C%EC%84%B1-%EA%B3%B5%ED%86%B5-%EC%A0%80%EC%9E%A5-%EA%B7%9C%EA%B2%A9-v1.md)
