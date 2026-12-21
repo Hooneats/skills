@@ -1,0 +1,81 @@
+/* 닷츠링크 교육자료 본문용. Pretendard는 호스트 또는 별도 로컬 글꼴로 제공한다. */
+.edu-page {
+  --font-sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --font-mono:ui-monospace,monospace;
+  --text-page-title:clamp(27px,4vw,36px);
+  --type-post-body:400 16px/26px var(--font-sans);
+  --type-section-title:650 22px/30px var(--font-sans);
+  --accent:#2854dd;
+  --ink:#1c2434;
+  --paper:#fff;
+  --canvas:color-mix(in srgb,var(--ink) 3%,var(--paper));
+  --surface:color-mix(in srgb,var(--ink) 2%,var(--paper));
+  --muted:color-mix(in srgb,var(--ink) 69%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 13%,var(--paper));
+  --tint:color-mix(in srgb,var(--accent) 7%,var(--paper));
+  --accent-text:color-mix(in srgb,var(--accent) 62%,var(--ink));
+
+  --lesson-width:1120px;
+  --lesson-gap:6px;
+  --lesson-radius:11px;
+  color:var(--ink);
+  background:var(--canvas);
+  font:var(--type-post-body);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  width:min(var(--lesson-width),91%);
+  margin-inline:auto;
+}
+.edu-page,.edu-page *{box-sizing:border-box}
+.edu-page > :is(h1,.edu-title){
+  font-size:var(--text-page-title);
+  letter-spacing:-.03em;
+  line-height:1.2;
+  margin:40px 0 30px;
+}
+.edu-page .edu-topics{
+  display:grid;
+  grid-template-columns:repeat(var(--topic-columns,2),minmax(0,1fr));
+  gap:var(--lesson-gap);
+  margin:0 0 36px;
+}
+.edu-page .edu-topics > :is(a,button){
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:44px;
+  min-width:0;
+  padding:12px;
+  color:inherit;
+  background:var(--paper);
+  box-shadow:inset 0 0 0 1px var(--line);
+  border:0;
+  border-radius:var(--lesson-radius);
+  font:700 15px/1.4 var(--font-sans);
+  text-align:center;
+  text-decoration:none;
+  white-space:normal;
+  cursor:pointer;
+}
+.edu-page .edu-topics > :is(a,button):hover{background:var(--tint)}
+.edu-page .edu-topics > :is([aria-current]:not([aria-current="false"]),[aria-selected="true"]){
+  background:var(--accent);
+  color:var(--paper);
+  box-shadow:none;
+}
+.edu-page :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.edu-page .edu-body{display:grid;grid-template-columns:49% minmax(0,1fr);gap:5%;align-items:start}
+.edu-page .edu-body > :only-child{grid-column:1/-1}
+.edu-page .edu-body > figure{margin:0}
+.edu-page .edu-body :is(img,svg,video){max-width:100%;height:auto}
+.edu-page .edu-body h2{font:var(--type-section-title);letter-spacing:-.02em;margin:0 0 18px}
+.edu-page .edu-body h3{font-size:19px;line-height:1.4;letter-spacing:-.015em;margin:28px 0 14px}
+.edu-page .edu-body code{font-family:var(--font-mono);color:var(--accent-text);background:var(--tint);border-radius:5px;padding:2px 5px}
+@media(max-width:840px){
+  .edu-page{--type-section-title:650 20px/28px var(--font-sans);--text-page-title:clamp(23px,7vw,32px)}
+  .edu-page > :is(h1,.edu-title){margin:24px 0}
+  .edu-page .edu-topics{grid-template-columns:repeat(min(2,var(--topic-columns,2)),minmax(0,1fr));margin-bottom:20px}
+  .edu-page .edu-topics > :is(a,button){font-size:14px;padding:9px 4px}
+  .edu-page .edu-body{display:block}
+  .edu-page .edu-body > figure{margin:0 auto 20px;max-width:500px}
+}
