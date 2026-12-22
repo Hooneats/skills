@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나만의 학습 계획 만들기</title>
+<link rel="stylesheet" href="lesson.css">
+<script src="lesson.js" defer></script>
+<style>
+body{margin:0;background:#f8f8f9}
+.edu-page{max-width:840px;padding-bottom:56px}
+.edu-body{background:white;border:1px solid var(--line,#ddd);padding:clamp(16px,4vw,36px);border-radius:16px}
+.fields{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.fields{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><main class="edu-page">
+<h1>나만의 학습 계획 만들기</h1>
+<nav aria-label="주제" class="edu-topics">
+<a href="#plan" aria-current="page">시간 정하기</a><a href="#method">복습 방법</a>
+<a href="#compare">계획 비교</a><a href="#practice">직접 해 보기</a>
+</nav>
+<div class="edu-body"><article>
+<section id="plan"><h2>일주일에 얼마나 공부할 수 있을까요?</h2>
+<p>하루에 집중할 수 있는 시간과 일주일 동안 공부할 날을 골라 보세요.</p>
+<form id="calculator" novalidate>
+<div class="fields">
+<div class="edu-field"><label for="minutes">하루 학습 시간(분)</label>
+<div class="edu-unit"><input type="number" id="minutes" required min="1" max="120" value="25" aria-describedby="hint error"><span>분</span></div>
+<small class="edu-help" id="hint">1분부터 120분까지 입력하세요.</small>
+<span class="edu-error" id="error" hidden role="alert">1~120 사이의 정수를 입력하세요.</span></div>
+<div class="edu-field"><label for="day">공부할 날</label><select id="day"><option value="3">주 3일</option><option value="5" selected>주 5일</option><option value="7">매일</option></select></div>
+</div>
+<div class="edu-actions"><button class="edu-primary" type="submit">학습 시간 계산</button><button type="reset">초기화</button><button type="button" class="edu-link" data-edu-open="formula">계산 방법</button></div>
+<div class="edu-result">일주일 학습 시간<output id="total" for="minutes day">2시간 5분</output></div>
+</form>
+<details><summary>계획을 지키기 어렵다면?</summary><p>하루 학습 시간을 5분씩 줄여 보세요. 꾸준히 실천할 수 있는 분량을 찾는 것이 목표예요.</p></details>
+<dialog id="formula" aria-labelledby="formulaTitle"><h3 id="formulaTitle">계산 방법</h3><p>하루 학습 시간에 공부할 날 수를 곱해요. 예를 들어 25분씩 5일은 125분이에요.</p><button class="edu-primary" type="button" data-edu-close>닫기</button></dialog>
+</section>
+<section id="method"><h2>어떻게 복습할까요?</h2>
+<fieldset><legend>복습 방법</legend>
+<label class="edu-choice-card"><input type="radio" name="style" checked>배운 내용을 한 문장으로 설명하기</label>
+<label class="edu-choice-card"><input type="radio" name="style">예시를 바꿔 다시 풀기</label></fieldset>
+<label class="edu-choice"><input type="checkbox">복습 후 어려웠던 부분 기록하기</label>
+<div class="edu-field"><label for="review">한 번에 복습할 시간 · <output for="review" data-edu-value="review">10</output>분</label>
+<input type="range" min="5" max="30" step="5" value="10" id="review"></div>
+<div class="edu-note" data-kind="tip"><strong>복습 팁</strong><p>처음에는 자료를 덮고 떠오르는 내용을 먼저 적어 보세요.</p></div>
+</section>
+<section id="compare"><h2>같은 시간도 다르게 나눌 수 있어요</h2>
+<div class="edu-table" tabindex="0" role="region" aria-label="주간 학습 시간 비교"><table><thead><tr><th scope="col">계획</th><th class="edu-num" scope="col">하루</th><th class="edu-num" scope="col">주간 합계</th></tr></thead>
+<tbody><tr><th scope="row">주 3일</th><td class="edu-num">40분</td><td class="edu-num">120분</td></tr><tr><th scope="row">주 5일</th><td class="edu-num">24분</td><td class="edu-num">120분</td></tr></tbody></table></div>
+<p>자신의 생활에 더 잘 맞는 계획을 골라 이유를 적어 보세요.</p>
+<label class="edu-field">선택한 이유<textarea placeholder="예를 들어 평일 아침에 짧게 공부할 수 있어요."></textarea></label>
+<a class="edu-btn" href="data:text/plain;charset=utf-8,주%203일%20×%2040분%0A주%205일%20×%2024분" download="학습계획.txt">계획 예시 내려받기</a></section>
+<section id="practice"><h2>내 계획을 점검해 볼까요?</h2>
+<div class="edu-example"><div class="edu-example-head"><strong>점검 질문</strong><button type="button" class="edu-soft" data-edu-copy="prompt">복사</button></div>
+<pre class="edu-prompt" id="prompt">이번 주에 실제로 공부한 날은 며칠인가요?
+다음 주에는 무엇을 바꾸고 싶나요?</pre></div>
+<label class="edu-field">다음 주에 바꿀 점<input placeholder="한 가지를 적어 보세요."></label>
+<div class="edu-note" data-kind="warning"><strong>참고</strong><p>이 예시에는 입력한 내용이 저장되지 않아요. 다시 사용할 답변은 따로 기록하세요.</p></div>
+</section>
+</article></div></main>
+<script>
+const get=id=>document.getElementById(id)
+function showTopic(){
+ const links=[...document.querySelectorAll('.edu-topics a')]
+ const active=links.find(link=>link.hash===location.hash)||links[0]
+ for(const link of links){
+   if(link===active)link.setAttribute('aria-current','page')
+   else link.removeAttribute('aria-current')
+   get(link.hash.slice(1)).hidden=link!==active
+ }
+ scrollTo(0,0)
+}
+window.addEventListener('hashchange',showTopic)
+showTopic()
+function calculate(){
+ const m=get('minutes'),valid=m.validity.valid
+ m.setAttribute('aria-invalid',String(!valid))
+ get('error').hidden=valid
+ const n=m.valueAsNumber*Number(get('day').value)
+ get('total').value=valid?([Math.floor(n/60)?Math.floor(n/60)+'시간':'',n%60?n%60+'분':''].filter(Boolean).join(' ')):'입력값을 확인하세요'
+ return valid
+}
+get('calculator').oninput=()=>{get('total').value='계산 버튼을 눌러 주세요';get('minutes').removeAttribute('aria-invalid');get('error').hidden=true}
+get('calculator').onsubmit=e=>{e.preventDefault();if(!calculate())get('minutes').focus()}
+get('calculator').onreset=()=>setTimeout(calculate,0)
+</script></body></html>
