@@ -79,3 +79,83 @@
   .edu-page .edu-body{display:block}
   .edu-page .edu-body > figure{margin:0 auto 20px;max-width:500px}
 }
+
+/* 단일 선택 상자. 목록형, 다중 선택, 호스트 전용 위젯은 제외한다. */
+.edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) {
+  appearance:none;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:42px;
+  margin-block-start:6px;
+  padding:8px 36px 8px 11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23626976' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4 4.5-4'/%3E%3C/svg%3E") right 11px center/16px no-repeat;
+  color:var(--ink);
+  font:620 14px/1.45 var(--font-sans);
+  cursor:pointer;
+  text-overflow:ellipsis;
+}
+.edu-page select:not([multiple],[size]:not([size="1"]),.edu-native):enabled:hover {
+  background-color:var(--canvas);
+  border-color:var(--accent-line,color-mix(in srgb,var(--accent) 27%,var(--paper)));
+}
+.edu-page select:not([multiple],[size]:not([size="1"]),.edu-native):disabled {
+  color:var(--muted);background-color:var(--surface);cursor:not-allowed;
+}
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native),
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native)::picker(select) {appearance:base-select}
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) {
+    display:flex;justify-content:space-between;align-items:center;gap:9px;padding-inline:11px;
+    background-image:none;white-space:normal;text-align:start;
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native)::picker-icon {
+    content:"";width:8px;height:8px;flex:none;margin-inline:auto 4px;
+    color:var(--muted);border:solid currentColor;border-width:0 1.8px 1.8px 0;
+    transform:translateY(-2px) rotate(45deg);transition:transform .16s ease;
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native):enabled:open {
+    color:var(--accent-text);background-color:var(--tint);
+    border-color:var(--accent-line,color-mix(in srgb,var(--accent) 27%,var(--paper)));
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native):open::picker-icon {
+    color:var(--accent-text);transform:translateY(2px) rotate(225deg);
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native)::picker(select) {
+    margin-block:4px;min-width:min(142px,calc(100vw - 32px));width:anchor-size(width);
+    max-width:calc(100vw - 32px);max-height:min(340px,50dvh);
+    overflow-y:auto;overscroll-behavior:contain;
+    padding:5px;border:1px solid var(--line);border-radius:11px;
+    background:var(--paper);color:var(--ink);
+    box-shadow:0 8px 24px var(--shadow-ink,color-mix(in srgb,var(--ink) 19%,transparent));
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option {
+    display:flex;align-items:center;gap:9px;min-height:38px;padding:6px 9px;
+    border-radius:6px;color:var(--ink);font:500 14px/1.45 var(--font-sans);
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option:enabled:hover {background:var(--canvas)}
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option:checked {
+    background:var(--tint);color:var(--accent-text);font-weight:700;
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option::checkmark {
+    order:1;margin-inline-start:auto;flex:none;color:var(--accent-text);
+  }
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option:focus-visible {outline-offset:-2px}
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option:disabled {color:var(--muted);opacity:.65;cursor:not-allowed}
+}
+@media (max-width:840px),(pointer:coarse) {
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native),
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) option {min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native)::picker-icon {transition:none}
+}
+@media (forced-colors:active) {
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native),
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native)::picker(select) {appearance:auto}
+  .edu-page select:not([multiple],[size]:not([size="1"]),.edu-native) {appearance:auto;background-image:none}
+}
